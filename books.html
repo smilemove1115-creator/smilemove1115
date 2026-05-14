@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蔵書検索 | 星野図書館</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#128218;</span>
+        <span class="logo-text">星野図書館</span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="books.html" class="active">蔵書検索</a></li>
+          <li><a href="events.html">イベント</a></li>
+          <li><a href="about.html">図書館について</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="books.html">蔵書検索</a></li>
+      <li><a href="events.html">イベント</a></li>
+      <li><a href="about.html">図書館について</a></li>
+    </ul>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-title">蔵書検索</h1>
+      <p class="page-subtitle">約15万冊の蔵書をご利用いただけます</p>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <section class="section search-page-section">
+    <div class="container">
+      <div class="search-box search-box-large">
+        <div class="search-form">
+          <input type="text" placeholder="タイトル・著者名・キーワードで検索..." class="search-input" />
+          <button class="search-btn">検索</button>
+        </div>
+        <div class="search-filters">
+          <select class="filter-select">
+            <option>すべてのジャンル</option>
+            <option>小説・文学</option>
+            <option>歴史・伝記</option>
+            <option>科学・技術</option>
+            <option>芸術・文化</option>
+            <option>料理・生活</option>
+            <option>児童書・絵本</option>
+            <option>雑誌</option>
+          </select>
+          <select class="filter-select">
+            <option>新着順</option>
+            <option>タイトル順</option>
+            <option>著者名順</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Genre Categories -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">ジャンルで探す</h2>
+      <div class="genre-grid">
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #2d6a4f, #52b788);">
+          <span class="genre-icon">&#128217;</span>
+          <span class="genre-name">小説・文学</span>
+          <span class="genre-count">32,450冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #7b2d8b, #ab47bc);">
+          <span class="genre-icon">&#127981;</span>
+          <span class="genre-name">歴史・伝記</span>
+          <span class="genre-count">18,200冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #1a4a6b, #1976d2);">
+          <span class="genre-icon">&#128300;</span>
+          <span class="genre-name">科学・技術</span>
+          <span class="genre-count">22,100冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #b5451b, #ef6c00);">
+          <span class="genre-icon">&#127912;</span>
+          <span class="genre-name">芸術・文化</span>
+          <span class="genre-count">9,800冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #5d4037, #8d6e63);">
+          <span class="genre-icon">&#127859;</span>
+          <span class="genre-name">料理・生活</span>
+          <span class="genre-count">7,600冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #2e7d32, #66bb6a);">
+          <span class="genre-icon">&#127807;</span>
+          <span class="genre-name">自然・環境</span>
+          <span class="genre-count">11,300冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #880e4f, #f06292);">
+          <span class="genre-icon">&#128752;</span>
+          <span class="genre-name">児童書・絵本</span>
+          <span class="genre-count">25,000冊</span>
+        </a>
+        <a href="#" class="genre-card" style="background: linear-gradient(135deg, #37474f, #78909c);">
+          <span class="genre-icon">&#128240;</span>
+          <span class="genre-name">雑誌・新聞</span>
+          <span class="genre-count">280誌</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">新着図書一覧</h2>
+      <div class="books-table-list">
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #2d6a4f, #40916c);">
+            <span>深海の記憶</span>
+          </div>
+          <div class="book-list-info">
+            <h3>深海の記憶</h3>
+            <p class="book-list-author">川上みどり 著 / 星空出版</p>
+            <p class="book-list-meta">小説 | 2026年4月入荷 | 請求記号: 913.6/Ka</p>
+          </div>
+          <span class="availability available">貸出可</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #7b2d8b, #a855f7);">
+            <span>宇宙のはじまり</span>
+          </div>
+          <div class="book-list-info">
+            <h3>宇宙のはじまり</h3>
+            <p class="book-list-author">田中宇宙 著 / 科学社</p>
+            <p class="book-list-meta">科学 | 2026年4月入荷 | 請求記号: 440/Ta</p>
+          </div>
+          <span class="availability available">貸出可</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #b5451b, #e07b39);">
+            <span>江戸の台所</span>
+          </div>
+          <div class="book-list-info">
+            <h3>江戸の台所</h3>
+            <p class="book-list-author">松本時代 著 / 歴史文化社</p>
+            <p class="book-list-meta">歴史・料理 | 2026年3月入荷 | 請求記号: 210.5/Ma</p>
+          </div>
+          <span class="availability borrowed">貸出中</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #1a4a6b, #2980b9);">
+            <span>星になった犬</span>
+          </div>
+          <div class="book-list-info">
+            <h3>星になった犬</h3>
+            <p class="book-list-author">小林はな 著 / こどもの本社</p>
+            <p class="book-list-meta">児童書 | 2026年3月入荷 | 請求記号: J/Ko</p>
+          </div>
+          <span class="availability available">貸出可</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #3d405b, #5c6bc0);">
+            <span>夜明けの図書室</span>
+          </div>
+          <div class="book-list-info">
+            <h3>夜明けの図書室</h3>
+            <p class="book-list-author">佐々木あおい 著 / 文芸春風社</p>
+            <p class="book-list-meta">小説 | 2026年2月入荷 | 請求記号: 913.6/Sa</p>
+          </div>
+          <span class="availability borrowed">貸出中</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #2e7d32, #66bb6a);">
+            <span>山のむこうの村</span>
+          </div>
+          <div class="book-list-info">
+            <h3>山のむこうの村</h3>
+            <p class="book-list-author">岡田たける 著 / 地域出版社</p>
+            <p class="book-list-meta">ノンフィクション | 2026年2月入荷 | 請求記号: 290.1/Ok</p>
+          </div>
+          <span class="availability available">貸出可</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #880e4f, #f06292);">
+            <span>ももとさくら</span>
+          </div>
+          <div class="book-list-info">
+            <h3>ももとさくら</h3>
+            <p class="book-list-author">山田花子 著・絵 / 絵本の木</p>
+            <p class="book-list-meta">絵本 | 2026年1月入荷 | 請求記号: E/Ya</p>
+          </div>
+          <span class="availability available">貸出可</span>
+        </div>
+
+        <div class="book-list-item">
+          <div class="book-cover-sm" style="background: linear-gradient(135deg, #37474f, #78909c);">
+            <span>AIと未来の仕事</span>
+          </div>
+          <div class="book-list-info">
+            <h3>AIと未来の仕事</h3>
+            <p class="book-list-author">北川テック 著 / 現代技術社</p>
+            <p class="book-list-meta">技術・社会 | 2026年1月入荷 | 請求記号: 007.1/Ki</p>
+          </div>
+          <span class="availability reserved">予約中</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">&#128218; 星野図書館</div>
+          <p>知識と出会いの場所として、地域の皆様に親しまれる図書館を目指しています。</p>
+        </div>
+        <div class="footer-links">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="books.html">蔵書検索</a></li>
+            <li><a href="events.html">イベント</a></li>
+            <li><a href="about.html">図書館について</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>アクセス</h4>
+          <p>〒123-4567<br>星野市中央町1-2-3<br>星野文化センター2F</p>
+          <p>TEL: 012-345-6789<br>FAX: 012-345-6780</p>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 星野図書館 All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>イベント | 星野図書館</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#128218;</span>
+        <span class="logo-text">星野図書館</span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="books.html">蔵書検索</a></li>
+          <li><a href="events.html" class="active">イベント</a></li>
+          <li><a href="about.html">図書館について</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="books.html">蔵書検索</a></li>
+      <li><a href="events.html">イベント</a></li>
+      <li><a href="about.html">図書館について</a></li>
+    </ul>
+  </div>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-title">イベント・講座</h1>
+      <p class="page-subtitle">読書の楽しさを広げるイベントを開催しています</p>
+    </div>
+  </div>
+
+  <!-- Event Filter -->
+  <section class="section">
+    <div class="container">
+      <div class="event-filter">
+        <button class="filter-btn active">すべて</button>
+        <button class="filter-btn">読み聞かせ</button>
+        <button class="filter-btn">講演会</button>
+        <button class="filter-btn">ワークショップ</button>
+        <button class="filter-btn">展示</button>
+      </div>
+
+      <div class="events-detail-list">
+
+        <article class="event-detail-card">
+          <div class="event-card-date">
+            <span class="ecd-month">5月</span>
+            <span class="ecd-day">24</span>
+            <span class="ecd-year">2026 土</span>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag">読み聞かせ</span>
+            <h3>おはなし会「絵本の森へ」</h3>
+            <div class="event-meta-grid">
+              <div><span class="meta-label">時間</span> 10:30〜11:30</div>
+              <div><span class="meta-label">場所</span> 1階 児童室</div>
+              <div><span class="meta-label">対象</span> 3歳〜6歳のお子様</div>
+              <div><span class="meta-label">参加費</span> 無料</div>
+              <div><span class="meta-label">予約</span> 不要</div>
+            </div>
+            <p class="event-desc">毎月第4土曜日開催のおはなし会です。絵本の読み聞かせや手遊び歌などを行います。お子様と一緒にぜひお越しください。</p>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="event-card-date">
+            <span class="ecd-month">6月</span>
+            <span class="ecd-day">7</span>
+            <span class="ecd-year">2026 日</span>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag event-tag-lecture">講演会</span>
+            <h3>作家トークイベント「本と旅と言葉」</h3>
+            <div class="event-meta-grid">
+              <div><span class="meta-label">時間</span> 14:00〜16:00（開場13:30）</div>
+              <div><span class="meta-label">場所</span> 2階 会議室</div>
+              <div><span class="meta-label">対象</span> 中学生以上</div>
+              <div><span class="meta-label">参加費</span> 無料</div>
+              <div><span class="meta-label">定員</span> 50名</div>
+              <div><span class="meta-label">予約</span> 要予約（5/15より受付開始）</div>
+            </div>
+            <p class="event-desc">旅行作家・山田ゆきさんをお迎えし、世界各地で出会った本や言葉についてお話しいただきます。世界30か国を旅した著者が語る、旅と読書の深い繋がりをぜひお楽しみください。</p>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="event-card-date">
+            <span class="ecd-month">6月</span>
+            <span class="ecd-day">15</span>
+            <span class="ecd-year">2026 日</span>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag event-tag-ws">ワークショップ</span>
+            <h3>手製本ワークショップ 〜自分だけのノートを作ろう〜</h3>
+            <div class="event-meta-grid">
+              <div><span class="meta-label">時間</span> 13:00〜15:00</div>
+              <div><span class="meta-label">場所</span> 2階 創作室</div>
+              <div><span class="meta-label">対象</span> 小学生以上（小学生は保護者同伴）</div>
+              <div><span class="meta-label">参加費</span> 500円（材料費込み）</div>
+              <div><span class="meta-label">定員</span> 10名</div>
+              <div><span class="meta-label">予約</span> 要予約（6/1より受付開始）</div>
+            </div>
+            <p class="event-desc">本格的な製本技術を使って、世界にひとつだけの手製ノートを作ります。糸で綴じる和綴じ製本に挑戦しましょう。完成したノートはお持ち帰りいただけます。</p>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="event-card-date">
+            <span class="ecd-month">6月</span>
+            <span class="ecd-day">21</span>
+            <span class="ecd-year">2026 土</span>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag event-tag-exhibition">展示</span>
+            <h3>企画展示「星野市の100年 〜写真で見る郷土の歴史〜」開始</h3>
+            <div class="event-meta-grid">
+              <div><span class="meta-label">期間</span> 6/21〜7/31</div>
+              <div><span class="meta-label">場所</span> 1階 展示コーナー</div>
+              <div><span class="meta-label">時間</span> 開館時間に準ずる</div>
+              <div><span class="meta-label">参加費</span> 無料・予約不要</div>
+            </div>
+            <p class="event-desc">星野市の創設100周年を記念した企画展示です。明治・大正・昭和・平成・令和にわたる市の変遷を、貴重な写真資料や郷土資料で振り返ります。関連図書も多数展示予定です。</p>
+          </div>
+        </article>
+
+        <article class="event-detail-card">
+          <div class="event-card-date">
+            <span class="ecd-month">7月</span>
+            <span class="ecd-day">5</span>
+            <span class="ecd-year">2026 土</span>
+          </div>
+          <div class="event-card-body">
+            <span class="event-tag">読み聞かせ</span>
+            <h3>夏のスペシャルおはなし会「うみのぼうけん」</h3>
+            <div class="event-meta-grid">
+              <div><span class="meta-label">時間</span> 10:30〜11:30</div>
+              <div><span class="meta-label">場所</span> 1階 児童室</div>
+              <div><span class="meta-label">対象</span> 4歳〜8歳のお子様</div>
+              <div><span class="meta-label">参加費</span> 無料</div>
+              <div><span class="meta-label">予約</span> 不要</div>
+            </div>
+            <p class="event-desc">夏の特別版おはなし会です。海にまつわる絵本を中心に、大型絵本の読み聞かせや、ペープサート（紙人形劇）も行います。夏休みの思い出に、ぜひご参加ください。</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Info -->
+  <section class="section highlight-section">
+    <div class="container">
+      <div class="highlight-box">
+        <h3>&#128222; イベントの予約・お問い合わせ</h3>
+        <p>要予約のイベントは、カウンターまたはお電話にてお申し込みください。</p>
+        <p><strong>TEL: 012-345-6789</strong>（火〜金 9:00〜20:00 / 土日祝 9:00〜17:00）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">&#128218; 星野図書館</div>
+          <p>知識と出会いの場所として、地域の皆様に親しまれる図書館を目指しています。</p>
+        </div>
+        <div class="footer-links">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="books.html">蔵書検索</a></li>
+            <li><a href="events.html">イベント</a></li>
+            <li><a href="about.html">図書館について</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>アクセス</h4>
+          <p>〒123-4567<br>星野市中央町1-2-3<br>星野文化センター2F</p>
+          <p>TEL: 012-345-6789<br>FAX: 012-345-6780</p>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 星野図書館 All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

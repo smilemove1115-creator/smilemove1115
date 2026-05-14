@@ -1,10 +1,10 @@
 // Hamburger menu toggle
 const hamburger = document.getElementById('hamburger');
-const mainNav = document.querySelector('.main-nav');
+const mobileNav = document.getElementById('mobileNav');
 
-if (hamburger && mainNav) {
+if (hamburger && mobileNav) {
   hamburger.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
+    mobileNav.classList.toggle('open');
     const spans = hamburger.querySelectorAll('span');
     hamburger.classList.toggle('is-open');
     if (hamburger.classList.contains('is-open')) {
@@ -19,8 +19,8 @@ if (hamburger && mainNav) {
   });
 
   document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !mainNav.contains(e.target)) {
-      mainNav.classList.remove('open');
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+      mobileNav.classList.remove('open');
       hamburger.classList.remove('is-open');
       hamburger.querySelectorAll('span').forEach(s => {
         s.style.transform = '';
@@ -35,44 +35,19 @@ const header = document.querySelector('.site-header');
 if (header) {
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
-      header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.5)';
+      header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.4)';
     } else {
       header.style.boxShadow = '';
     }
   });
 }
 
-// News category filter
+// Event filter buttons (events page)
 const filterBtns = document.querySelectorAll('.filter-btn');
-const newsItems = document.querySelectorAll('.news-full-item');
-
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
-    const filter = btn.dataset.filter;
-    newsItems.forEach(item => {
-      if (filter === 'all' || item.dataset.category === filter) {
-        item.classList.remove('hidden');
-      } else {
-        item.classList.add('hidden');
-      }
-    });
-  });
-});
-
-// Discography tabs
-const discTabs = document.querySelectorAll('.disc-tab');
-const discPanels = document.querySelectorAll('.disc-panel');
-
-discTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    discTabs.forEach(t => t.classList.remove('active'));
-    discPanels.forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const target = document.getElementById(tab.dataset.tab);
-    if (target) target.classList.add('active');
   });
 });
 
@@ -92,7 +67,10 @@ const fadeObserver = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-document.querySelectorAll('.album-card, .member-card, .disc-card, .tour-item, .news-item, .timeline-item, .stat-item').forEach(el => {
+const fadeTargets = document.querySelectorAll(
+  '.book-card, .event-item, .event-detail-card, .info-card, .stat-item, .step-card, .service-item, .floor-card, .timeline-item, .genre-card, .notice-item'
+);
+fadeTargets.forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
