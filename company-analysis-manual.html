@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企業ブリーフィングシート | ヘッドハンター支援ツール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1c2128;
+      --border: #30363d;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #6e7681;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .header-logo-icon {
+      width: 28px; height: 28px; background: var(--accent);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .header-actions { display: flex; gap: 10px; }
+    .btn-header {
+      padding: 7px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-header.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-header.primary:hover { background: #1d4ed8; }
+    .btn-header.secondary { background: var(--surface2); color: var(--text-muted); }
+    .btn-header.secondary:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 56px);
+    }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+    /* Sidebar (Form) */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      height: calc(100vh - 56px);
+      position: sticky;
+      top: 56px;
+    }
+    .sidebar-inner { padding: 20px; }
+
+    .section-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 20px;
+    }
+    .nav-item {
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-item:hover, .nav-item.active { background: rgba(37,99,235,0.12); color: var(--accent-light); }
+
+    .form-section { margin-bottom: 24px; }
+    .form-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; letter-spacing: 0.03em; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    select option { background: var(--surface); }
+
+    /* Dynamic list inputs */
+    .dynamic-list { display: flex; flex-direction: column; gap: 6px; }
+    .dynamic-item { display: flex; gap: 6px; align-items: center; }
+    .dynamic-item input { flex: 1; }
+    .btn-remove {
+      background: none; border: 1px solid var(--border); color: var(--text-dim);
+      border-radius: 5px; width: 26px; height: 26px; cursor: pointer;
+      font-size: 14px; flex-shrink: 0; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-remove:hover { border-color: var(--danger); color: var(--danger); }
+    .btn-add {
+      background: none; border: 1px dashed var(--border); color: var(--text-dim);
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      transition: all 0.15s; font-family: inherit; width: 100%; margin-top: 4px;
+    }
+    .btn-add:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    /* Urgency/Trend selects */
+    .inline-group { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: end; }
+
+    .challenge-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .challenge-block .form-group { margin-bottom: 8px; }
+    .challenge-block .form-group:last-child { margin-bottom: 0; }
+
+    .talent-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .talent-block .form-group { margin-bottom: 8px; }
+    .talent-block .form-group:last-child { margin-bottom: 0; }
+
+    /* Report area */
+    .report-area {
+      overflow-y: auto;
+      padding: 28px 28px 64px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-dim);
+      text-align: center;
+      padding: 40px;
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+    .empty-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .empty-desc { font-size: 13px; }
+
+    /* Report styles */
+    .report-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #162032 100%);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .report-company-name { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .report-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .report-meta-item { font-size: 12px; color: var(--text-muted); }
+    .confidence-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;
+    }
+    .confidence-high { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+    .confidence-mid  { background: rgba(245,158,11,0.15); color: var(--warning); border: 1px solid rgba(245,158,11,0.3); }
+    .confidence-low  { background: rgba(239,68,68,0.15);  color: var(--danger);  border: 1px solid rgba(239,68,68,0.3);  }
+
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .report-grid { grid-template-columns: 1fr; } }
+
+    .report-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .report-card.full { grid-column: 1/-1; }
+    .report-card.highlight {
+      border-color: rgba(37,99,235,0.4);
+      background: linear-gradient(135deg, rgba(37,99,235,0.05) 0%, var(--surface) 100%);
+    }
+
+    .card-title {
+      font-size: 11px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+    }
+
+    .info-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--text-muted); flex-shrink: 0; }
+    .info-value { font-weight: 500; text-align: right; max-width: 65%; word-break: break-word; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; font-size: 12px; color: var(--text-muted); }
+    .tag.accent { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.3); color: var(--accent-light); }
+
+    .trend-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; display: inline-block; }
+    .trend-up   { background: rgba(16,185,129,0.15); color: var(--success); }
+    .trend-flat { background: rgba(245,158,11,0.15);  color: var(--warning); }
+    .trend-down { background: rgba(239,68,68,0.15);   color: var(--danger); }
+
+    .news-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .news-item:last-child { border-bottom: none; }
+    .news-category-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+      border-radius: 4px; margin-bottom: 4px; text-transform: uppercase;
+      background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .news-title-text { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .news-impact { font-size: 12px; color: var(--text-muted); }
+
+    .challenge-item {
+      padding: 12px; background: var(--surface2); border-radius: 8px;
+      border-left: 3px solid var(--border); margin-bottom: 8px;
+    }
+    .challenge-item:last-child { margin-bottom: 0; }
+    .challenge-item.urg-高 { border-left-color: var(--danger); }
+    .challenge-item.urg-中 { border-left-color: var(--warning); }
+    .challenge-item.urg-低 { border-left-color: var(--success); }
+    .challenge-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .challenge-name { font-weight: 600; font-size: 13px; }
+    .urgency-label { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+    .urg-high-badge { background: rgba(239,68,68,0.15); color: var(--danger); }
+    .urg-mid-badge  { background: rgba(245,158,11,0.15); color: var(--warning); }
+    .urg-low-badge  { background: rgba(16,185,129,0.15); color: var(--success); }
+    .challenge-evidence { font-size: 12px; color: var(--text-muted); }
+
+    .talent-card-r { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 10px; }
+    .talent-card-r:last-child { margin-bottom: 0; }
+    .talent-role { font-size: 14px; font-weight: 700; color: var(--accent-light); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .comp-badge { font-size: 11px; font-weight: 600; background: rgba(16,185,129,0.1); color: var(--success); border: 1px solid rgba(16,185,129,0.2); padding: 2px 8px; border-radius: 6px; }
+    .talent-detail { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .talent-detail span { color: var(--text); }
+
+    .rec-box { background: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, var(--surface2) 100%); border: 1px solid rgba(37,99,235,0.2); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .rec-label { font-size: 11px; font-weight: 700; color: var(--accent-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .bullet-list li { font-size: 13px; padding-left: 14px; position: relative; color: var(--text-muted); }
+    .bullet-list li::before { content: '›'; position: absolute; left: 0; color: var(--accent-light); font-weight: 700; }
+
+    .analysis-note { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+    @media print {
+      .header, .sidebar { display: none !important; }
+      .layout { grid-template-columns: 1fr !important; }
+      .report-area { padding: 0 !important; }
+      body { background: #fff; color: #000; }
+      .report-card, .report-header { border-color: #ccc !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <div class="header-logo-icon">🏢</div>
+    企業ブリーフィングシート
+  </div>
+  <div class="header-actions">
+    <button class="btn-header secondary" onclick="clearForm()">クリア</button>
+    <button class="btn-header secondary" onclick="window.print()">🖨️ 印刷 / PDF</button>
+    <button class="btn-header primary" onclick="generateReport()">レポート生成 →</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar: Input Form -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <!-- 基本情報 -->
+      <div class="form-section" id="sec-basic">
+        <div class="form-section-title">🏢 企業基本情報</div>
+        <div class="form-group">
+          <label>企業名 *</label>
+          <input type="text" id="f-companyName" placeholder="例：株式会社〇〇" />
+        </div>
+        <div class="form-group">
+          <label>業種</label>
+          <select id="f-industry">
+            <option value="">選択</option>
+            <option>製造業</option><option>IT・テクノロジー</option><option>金融・保険</option>
+            <option>不動産・建設</option><option>商社・流通</option><option>医療・ヘルスケア</option>
+            <option>コンサルティング</option><option>広告・メディア</option><option>小売・消費財</option>
+            <option>エネルギー・インフラ</option><option>教育</option><option>物流・運輸</option><option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>設立年</label>
+          <input type="text" id="f-founded" placeholder="例：1990年" />
+        </div>
+        <div class="form-group">
+          <label>従業員規模</label>
+          <select id="f-employees">
+            <option value="">選択</option>
+            <option>〜50名</option><option>50〜200名</option><option>200〜500名</option>
+            <option>500〜1,000名</option><option>1,000〜5,000名</option><option>5,000名以上</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>本社所在地</label>
+          <input type="text" id="f-hq" placeholder="例：東京都港区" />
+        </div>
+        <div class="form-group">
+          <label>上場区分</label>
+          <select id="f-stock">
+            <option value="">選択</option>
+            <option>東証プライム</option><option>東証スタンダード</option><option>東証グロース</option>
+            <option>非上場</option><option>外資系</option><option>子会社・グループ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>企業概要</label>
+          <textarea id="f-description" placeholder="事業内容・特徴など（3〜4文）"></textarea>
+        </div>
+        <div class="form-group">
+          <label>主要事業領域</label>
+          <div class="dynamic-list" id="list-domains"></div>
+          <button class="btn-add" onclick="addItem('list-domains', '事業領域を追加')">＋ 追加</button>
+        </div>
+      </div>
+
+      <!-- 財務情報 -->
+      <div class="form-section" id="sec-finance">
+        <div class="form-section-title">📊 財務・業績</div>
+        <div class="form-group">
+          <label>業績トレンド</label>
+          <select id="f-finTrend">
+            <option value="">選択</option>
+            <option>成長</option><option>横ばい</option><option>縮小</option><option>V字回復</option><option>不明</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>財務概要・コメント</label>
+          <textarea id="f-finSummary" placeholder="業績の概況、直近の変化など"></textarea>
+        </div>
+        <div class="form-group">
+          <label>注力投資領域</label>
+          <input type="text" id="f-investFocus" placeholder="例：DX推進、海外展開、M&A" />
+        </div>
+        <div class="form-group">
+          <label>売上高（概算）</label>
+          <input type="text" id="f-revenue" placeholder="例：約500億円、1,000億円超" />
+        </div>
+      </div>
+
+      <!-- 最近の動向 -->
+      <div class="form-section" id="sec-news">
+        <div class="form-section-title">📰 最近の動向・ニュース</div>
+        <div id="list-news"></div>
+        <button class="btn-add" onclick="addNewsItem()">＋ ニュースを追加</button>
+      </div>
+
+      <!-- 採用動向 -->
+      <div class="form-section" id="sec-hiring">
+        <div class="form-section-title">🎯 採用動向</div>
+        <div class="form-group">
+          <label>採用活発度</label>
+          <select id="f-hiringActivity">
+            <option value="">選択</option>
+            <option>高</option><option>中</option><option>低</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>採用中ポジション</label>
+          <div class="dynamic-list" id="list-roles"></div>
+          <button class="btn-add" onclick="addItem('list-roles', 'ポジションを追加')">＋ 追加</button>
+        </div>
+        <div class="form-group">
+          <label>好む経歴・バックグラウンド</label>
+          <textarea id="f-background" placeholder="例：大手メーカー出身、MBA保持者など"></textarea>
+        </div>
+        <div class="form-group">
+          <label>求める人物像・企業文化</label>
+          <textarea id="f-culture" placeholder="例：自律型・スピード重視・グローバル志向"></textarea>
+        </div>
+        <div class="form-group">
+          <label>採用課題</label>
+          <textarea id="f-hiringChallenge" placeholder="例：管理職候補が不足、専門人材の確保が困難"></textarea>
+        </div>
+      </div>
+
+      <!-- 組織課題 -->
+      <div class="form-section" id="sec-challenges">
+        <div class="form-section-title">⚡ 組織課題</div>
+        <div id="list-challenges"></div>
+        <button class="btn-add" onclick="addChallengeItem()">＋ 課題を追加</button>
+      </div>
+
+      <!-- 必要人材 -->
+      <div class="form-section" id="sec-talent">
+        <div class="form-section-title">👤 必要としている人材</div>
+        <div id="list-talent"></div>
+        <button class="btn-add" onclick="addTalentItem()">＋ ポジションを追加</button>
+        <div class="form-group" style="margin-top:12px;">
+          <label>将来的なニーズ（6〜24ヶ月）</label>
+          <div class="dynamic-list" id="list-futureNeeds"></div>
+          <button class="btn-add" onclick="addItem('list-futureNeeds', '将来ニーズを追加')">＋ 追加</button>
+        </div>
+        <div class="form-group">
+          <label>この企業に合わないタイプ</label>
+          <div class="dynamic-list" id="list-avoidProfiles"></div>
+          <button class="btn-add" onclick="addItem('list-avoidProfiles', '避けるべきタイプを追加')">＋ 追加</button>
+        </div>
+      </div>
+
+      <!-- アクションプラン -->
+      <div class="form-section" id="sec-action">
+        <div class="form-section-title">💼 ヘッドハンターアクションプラン</div>
+        <div class="form-group">
+          <label>アプローチ角度・切り口</label>
+          <textarea id="f-pitchAngle" placeholder="例：DX推進に伴うCTO採用ニーズが高まっている今がベストタイミング"></textarea>
+        </div>
+        <div class="form-group">
+          <label>候補者へのキーメッセージ</label>
+          <div class="dynamic-list" id="list-keyMessages"></div>
+          <button class="btn-add" onclick="addItem('list-keyMessages', 'メッセージを追加')">＋ 追加</button>
+        </div>
+        <div class="form-group">
+          <label>候補者ソース（競合・業界）</label>
+          <div class="dynamic-list" id="list-compSources"></div>
+          <button class="btn-add" onclick="addItem('list-compSources', 'ソースを追加')">＋ 追加</button>
+        </div>
+        <div class="form-group">
+          <label>タイミング洞察</label>
+          <textarea id="f-timing" placeholder="例：新CEO就任から6ヶ月、組織改革フェーズで採用意欲が高い"></textarea>
+        </div>
+        <div class="form-group">
+          <label>成約リスク</label>
+          <div class="dynamic-list" id="list-risks"></div>
+          <button class="btn-add" onclick="addItem('list-risks', 'リスクを追加')">＋ 追加</button>
+        </div>
+      </div>
+
+      <!-- 分析メモ -->
+      <div class="form-section">
+        <div class="form-section-title">📝 分析メモ・注記</div>
+        <div class="form-group">
+          <label>信頼度</label>
+          <select id="f-confidence">
+            <option value="">選択</option>
+            <option>高</option><option>中</option><option>低</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>分析の前提・限界・注意事項</label>
+          <textarea id="f-analysisNote" placeholder="例：公開情報のみに基づく推定。内部情報との照合が必要。"></textarea>
+        </div>
+      </div>
+
+      <button class="btn-header primary" style="width:100%;padding:11px;" onclick="generateReport()">
+        レポートを生成する →
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- Report Area -->
+  <div class="report-area" id="reportArea">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">左のフォームに情報を入力してください</div>
+      <div class="empty-desc">「レポートを生成する」ボタンを押すと<br>ブリーフィングレポートが表示されます</div>
+    </div>
+    <div id="reportContent" style="display:none;"></div>
+  </div>
+
+</div>
+
+<script>
+// Dynamic list helpers
+function addItem(listId, placeholder) {
+  const list = document.getElementById(listId);
+  const div = document.createElement('div');
+  div.className = 'dynamic-item';
+  div.innerHTML = `
+    <input type="text" placeholder="${placeholder}" />
+    <button class="btn-remove" onclick="this.parentElement.remove()">×</button>
+  `;
+  list.appendChild(div);
+  div.querySelector('input').focus();
+}
+
+function getItems(listId) {
+  return Array.from(document.querySelectorAll(`#${listId} input`))
+    .map(i => i.value.trim()).filter(Boolean);
+}
+
+function addNewsItem() {
+  const list = document.getElementById('list-news');
+  const idx = list.children.length;
+  const div = document.createElement('div');
+  div.className = 'challenge-block';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:11px;font-weight:700;color:var(--text-dim);">ニュース ${idx+1}</span>
+      <button class="btn-remove" onclick="this.closest('.challenge-block').remove()">×</button>
+    </div>
+    <div class="form-group">
+      <label>カテゴリー</label>
+      <select>
+        <option>事業展開</option><option>M&A</option><option>人事</option><option>製品・サービス</option>
+        <option>財務</option><option>提携</option><option>その他</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>ニュース内容</label>
+      <input type="text" placeholder="動向・ニュースのタイトル" />
+    </div>
+    <div class="form-group">
+      <label>ヘッドハンティングへの示唆</label>
+      <input type="text" placeholder="このニュースが採用にどう影響するか" />
+    </div>
+  `;
+  list.appendChild(div);
+}
+
+function addChallengeItem() {
+  const list = document.getElementById('list-challenges');
+  const idx = list.children.length;
+  const div = document.createElement('div');
+  div.className = 'challenge-block';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:11px;font-weight:700;color:var(--text-dim);">課題 ${idx+1}</span>
+      <button class="btn-remove" onclick="this.closest('.challenge-block').remove()">×</button>
+    </div>
+    <div class="form-group">
+      <label>課題内容</label>
+      <input type="text" placeholder="組織・経営課題" />
+    </div>
+    <div class="form-group">
+      <label>根拠・背景</label>
+      <input type="text" placeholder="なぜそう判断したか" />
+    </div>
+    <div class="form-group">
+      <label>緊急度</label>
+      <select><option>高</option><option>中</option><option>低</option></select>
+    </div>
+  `;
+  list.appendChild(div);
+}
+
+function addTalentItem() {
+  const list = document.getElementById('list-talent');
+  const idx = list.children.length;
+  const div = document.createElement('div');
+  div.className = 'talent-block';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span style="font-size:11px;font-weight:700;color:var(--text-dim);">ポジション ${idx+1}</span>
+      <button class="btn-remove" onclick="this.closest('.talent-block').remove()">×</button>
+    </div>
+    <div class="form-group">
+      <label>ポジション名</label>
+      <input type="text" placeholder="例：CFO / 事業企画部長" />
+    </div>
+    <div class="form-group">
+      <label>必要な理由</label>
+      <input type="text" placeholder="なぜ今必要か" />
+    </div>
+    <div class="form-group">
+      <label>理想の候補者像</label>
+      <input type="text" placeholder="経験・スキル・人物像" />
+    </div>
+    <div class="form-group">
+      <label>想定年収レンジ</label>
+      <input type="text" placeholder="例：1,200〜1,800万円" />
+    </div>
+  `;
+  list.appendChild(div);
+}
+
+function clearForm() {
+  if (!confirm('フォームの内容をすべてクリアしますか？')) return;
+  document.querySelectorAll('input[type="text"], textarea, select').forEach(el => el.value = '');
+  ['list-domains','list-roles','list-news','list-challenges','list-talent',
+   'list-futureNeeds','list-avoidProfiles','list-keyMessages','list-compSources','list-risks']
+    .forEach(id => document.getElementById(id).innerHTML = '');
+  document.getElementById('reportContent').style.display = 'none';
+  document.getElementById('emptyState').style.display = 'flex';
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getTrend(val) {
+  if (!val) return '';
+  if (val === '成長' || val === '上昇') return 'trend-up';
+  if (val === '縮小' || val === '下降' || val === 'V字回復') return 'trend-down';
+  return 'trend-flat';
+}
+
+function getConfClass(val) {
+  if (val === '高') return 'confidence-high';
+  if (val === '低') return 'confidence-low';
+  return 'confidence-mid';
+}
+
+function getUrgBadge(u) {
+  if (u === '高') return 'urg-high-badge';
+  if (u === '低') return 'urg-low-badge';
+  return 'urg-mid-badge';
+}
+
+function generateReport() {
+  const companyName = document.getElementById('f-companyName').value.trim();
+  if (!companyName) {
+    alert('企業名を入力してください');
+    document.getElementById('f-companyName').focus();
+    return;
+  }
+
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+
+  const confidence = document.getElementById('f-confidence').value;
+  const finTrend = document.getElementById('f-finTrend').value;
+  const hiringActivity = document.getElementById('f-hiringActivity').value;
+  const domains = getItems('list-domains');
+  const roles = getItems('list-roles');
+  const futureNeeds = getItems('list-futureNeeds');
+  const avoidProfiles = getItems('list-avoidProfiles');
+  const keyMessages = getItems('list-keyMessages');
+  const compSources = getItems('list-compSources');
+  const risks = getItems('list-risks');
+
+  // News items
+  const newsBlocks = Array.from(document.querySelectorAll('#list-news .challenge-block')).map(b => {
+    const inputs = b.querySelectorAll('input');
+    const sel = b.querySelector('select');
+    return { category: sel?.value || '', title: inputs[0]?.value || '', impact: inputs[1]?.value || '' };
+  }).filter(n => n.title);
+
+  // Challenge items
+  const challengeBlocks = Array.from(document.querySelectorAll('#list-challenges .challenge-block')).map(b => {
+    const inputs = b.querySelectorAll('input');
+    const sel = b.querySelector('select');
+    return { challenge: inputs[0]?.value || '', evidence: inputs[1]?.value || '', urgency: sel?.value || '中' };
+  }).filter(c => c.challenge);
+
+  // Talent items
+  const talentBlocks = Array.from(document.querySelectorAll('#list-talent .talent-block')).map(b => {
+    const inputs = b.querySelectorAll('input');
+    return {
+      role: inputs[0]?.value || '',
+      reason: inputs[1]?.value || '',
+      profile: inputs[2]?.value || '',
+      estimatedComp: inputs[3]?.value || ''
+    };
+  }).filter(t => t.role);
+
+  const hiringActClass = hiringActivity === '高' ? 'trend-up' : hiringActivity === '低' ? 'trend-down' : 'trend-flat';
+
+  const html = `
+    <div class="report-header">
+      <div class="report-company-name">${esc(companyName)}</div>
+      <div class="report-meta">
+        <span class="report-meta-item">📅 ${dateStr}</span>
+        ${document.getElementById('f-stock').value ? `<span class="report-meta-item">🏛 ${esc(document.getElementById('f-stock').value)}</span>` : ''}
+        ${confidence ? `<span class="confidence-badge ${getConfClass(confidence)}">信頼度: ${esc(confidence)}</span>` : ''}
+      </div>
+    </div>
+
+    <!-- Overview + Financials -->
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="card-title">🏢 企業概要</div>
+        ${document.getElementById('f-description').value ? `<p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${esc(document.getElementById('f-description').value)}</p>` : ''}
+        ${document.getElementById('f-founded').value ? `<div class="info-row"><span class="info-label">設立</span><span class="info-value">${esc(document.getElementById('f-founded').value)}</span></div>` : ''}
+        ${document.getElementById('f-employees').value ? `<div class="info-row"><span class="info-label">従業員規模</span><span class="info-value">${esc(document.getElementById('f-employees').value)}</span></div>` : ''}
+        ${document.getElementById('f-hq').value ? `<div class="info-row"><span class="info-label">本社</span><span class="info-value">${esc(document.getElementById('f-hq').value)}</span></div>` : ''}
+        ${document.getElementById('f-industry').value ? `<div class="info-row"><span class="info-label">業種</span><span class="info-value">${esc(document.getElementById('f-industry').value)}</span></div>` : ''}
+        ${domains.length ? `<div style="margin-top:10px;"><div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">主要事業</div><div class="tag-list">${domains.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}</div></div>` : ''}
+      </div>
+
+      <div class="report-card">
+        <div class="card-title">📊 財務動向</div>
+        ${finTrend ? `<div style="margin-bottom:12px;"><span class="trend-badge ${getTrend(finTrend)}">${esc(finTrend)}</span></div>` : ''}
+        ${document.getElementById('f-finSummary').value ? `<p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${esc(document.getElementById('f-finSummary').value)}</p>` : ''}
+        ${document.getElementById('f-revenue').value ? `<div class="info-row"><span class="info-label">売上高</span><span class="info-value">${esc(document.getElementById('f-revenue').value)}</span></div>` : ''}
+        ${document.getElementById('f-investFocus').value ? `<div style="margin-top:12px;padding:10px;background:var(--surface2);border-radius:6px;"><div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">注力投資領域</div><div style="font-size:13px;">${esc(document.getElementById('f-investFocus').value)}</div></div>` : ''}
+      </div>
+    </div>
+
+    ${newsBlocks.length ? `
+    <div class="report-card full" style="margin-bottom:16px;">
+      <div class="card-title">📰 最近の動向・ニュース</div>
+      ${newsBlocks.map(n=>`
+        <div class="news-item">
+          <div class="news-category-badge">${esc(n.category)}</div>
+          <div class="news-title-text">${esc(n.title)}</div>
+          ${n.impact ? `<div class="news-impact">💡 ${esc(n.impact)}</div>` : ''}
+        </div>`).join('')}
+    </div>` : ''}
+
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="card-title">🎯 採用動向</div>
+        ${hiringActivity ? `<div style="margin-bottom:12px;"><span class="trend-badge ${hiringActClass}">採用活発度: ${esc(hiringActivity)}</span></div>` : ''}
+        ${document.getElementById('f-background').value ? `<div class="info-row"><span class="info-label">好む経歴</span><span class="info-value">${esc(document.getElementById('f-background').value)}</span></div>` : ''}
+        ${document.getElementById('f-culture').value ? `<div class="info-row"><span class="info-label">求める人物像</span><span class="info-value">${esc(document.getElementById('f-culture').value)}</span></div>` : ''}
+        ${document.getElementById('f-hiringChallenge').value ? `<div class="info-row"><span class="info-label">採用課題</span><span class="info-value">${esc(document.getElementById('f-hiringChallenge').value)}</span></div>` : ''}
+        ${roles.length ? `<div style="margin-top:10px;"><div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">採用中ポジション</div><div class="tag-list">${roles.map(r=>`<span class="tag accent">${esc(r)}</span>`).join('')}</div></div>` : ''}
+      </div>
+
+      ${challengeBlocks.length ? `
+      <div class="report-card">
+        <div class="card-title">⚡ 組織課題</div>
+        ${challengeBlocks.map(c=>`
+          <div class="challenge-item urg-${esc(c.urgency)}">
+            <div class="challenge-header">
+              <span class="challenge-name">${esc(c.challenge)}</span>
+              <span class="urgency-label ${getUrgBadge(c.urgency)}">緊急度: ${esc(c.urgency)}</span>
+            </div>
+            ${c.evidence ? `<div class="challenge-evidence">${esc(c.evidence)}</div>` : ''}
+          </div>`).join('')}
+      </div>` : ''}
+    </div>
+
+    ${talentBlocks.length ? `
+    <div class="report-card full highlight" style="margin-bottom:16px;">
+      <div class="card-title">👤 本当に必要としている人材（即戦力ニーズ）</div>
+      ${talentBlocks.map(t=>`
+        <div class="talent-card-r">
+          <div class="talent-role">
+            ${esc(t.role)}
+            ${t.estimatedComp ? `<span class="comp-badge">${esc(t.estimatedComp)}</span>` : ''}
+          </div>
+          ${t.reason ? `<div class="talent-detail">📌 必要理由: <span>${esc(t.reason)}</span></div>` : ''}
+          ${t.profile ? `<div class="talent-detail">🎯 候補者像: <span>${esc(t.profile)}</span></div>` : ''}
+        </div>`).join('')}
+      ${futureNeeds.length ? `<div style="margin-top:14px;"><div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">将来的なニーズ（6〜24ヶ月）</div><ul class="bullet-list">${futureNeeds.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+      ${avoidProfiles.length ? `<div style="margin-top:14px;padding:12px;background:rgba(239,68,68,0.05);border-radius:8px;border:1px solid rgba(239,68,68,0.15);"><div style="font-size:11px;color:var(--danger);margin-bottom:8px;font-weight:700;">⚠️ この企業に合わないタイプ</div><ul class="bullet-list">${avoidProfiles.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+    </div>` : ''}
+
+    ${(document.getElementById('f-pitchAngle').value || keyMessages.length || compSources.length || document.getElementById('f-timing').value || risks.length) ? `
+    <div class="report-card full highlight" style="margin-bottom:16px;">
+      <div class="card-title">💼 ヘッドハンター向けアクションプラン</div>
+      ${document.getElementById('f-pitchAngle').value ? `<div class="rec-box"><div class="rec-label">📣 アプローチ角度</div><div>${esc(document.getElementById('f-pitchAngle').value)}</div></div>` : ''}
+      ${keyMessages.length ? `<div class="rec-box"><div class="rec-label">💬 候補者へのキーメッセージ</div><ul class="bullet-list">${keyMessages.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+      <div class="report-grid" style="margin-bottom:0;">
+        ${compSources.length ? `<div><div class="rec-label" style="font-size:11px;font-weight:700;color:var(--accent-light);margin-bottom:8px;">🔍 候補者ソース</div><div class="tag-list">${compSources.map(s=>`<span class="tag accent">${esc(s)}</span>`).join('')}</div></div>` : ''}
+        ${document.getElementById('f-timing').value ? `<div><div class="rec-label" style="font-size:11px;font-weight:700;color:var(--warning);margin-bottom:8px;">⏰ タイミング洞察</div><div style="font-size:13px;">${esc(document.getElementById('f-timing').value)}</div></div>` : ''}
+      </div>
+      ${risks.length ? `<div style="margin-top:14px;padding:12px;background:rgba(245,158,11,0.05);border-radius:8px;border:1px solid rgba(245,158,11,0.2);"><div style="font-size:11px;color:var(--warning);margin-bottom:8px;font-weight:700;">⚠️ 成約リスク</div><ul class="bullet-list">${risks.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+    </div>` : ''}
+
+    ${document.getElementById('f-analysisNote').value ? `
+    <div class="analysis-note">ℹ️ <strong>分析注記：</strong> ${esc(document.getElementById('f-analysisNote').value)}</div>` : ''}
+  `;
+
+  document.getElementById('emptyState').style.display = 'none';
+  const rc = document.getElementById('reportContent');
+  rc.innerHTML = html;
+  rc.style.display = 'block';
+  rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Initialize with some empty dynamic items
+addItem('list-domains', '事業領域を追加');
+addItem('list-roles', 'ポジションを追加');
+addTalentItem();
+</script>
+</body>
+</html>
