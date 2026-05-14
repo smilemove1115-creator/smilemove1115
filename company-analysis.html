@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>クライアント企業分析AI | ヘッドハンター支援ツール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1c2128;
+      --border: #30363d;
+      --accent: #2563eb;
+      --accent-light: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #6e7681;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+    .header-logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .header-badge {
+      background: rgba(37, 99, 235, 0.15);
+      color: var(--accent-light);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main Layout */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Page Title */
+    .page-title {
+      margin-bottom: 32px;
+    }
+    .page-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-title p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .form-card h2 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    select option { background: var(--surface); }
+
+    .btn-analyze {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+    .btn-analyze:hover { background: #1d4ed8; }
+    .btn-analyze:active { transform: scale(0.99); }
+    .btn-analyze:disabled {
+      background: var(--border);
+      color: var(--text-dim);
+      cursor: not-allowed;
+    }
+
+    /* Loading State */
+    .loading-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: none;
+    }
+    .loading-card.visible { display: block; }
+    .loading-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title { font-weight: 600; font-size: 14px; }
+    .loading-status { color: var(--text-muted); font-size: 13px; }
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 2px;
+      animation: progress-pulse 2s ease-in-out infinite;
+      width: 60%;
+    }
+    @keyframes progress-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .stream-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: 'Courier New', monospace;
+      max-height: 100px;
+      overflow: hidden;
+      word-break: break-all;
+    }
+
+    /* Report */
+    .report-container { display: none; }
+    .report-container.visible { display: block; }
+
+    .report-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #162032 100%);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .report-company-name {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .report-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .report-meta-item {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .confidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .confidence-high { background: rgba(16, 185, 129, 0.15); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .confidence-mid { background: rgba(245, 158, 11, 0.15); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .confidence-low { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .report-grid { grid-template-columns: 1fr; } }
+
+    .report-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .report-card.full { grid-column: 1 / -1; }
+    .report-card.highlight {
+      border-color: rgba(37, 99, 235, 0.4);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, var(--surface) 100%);
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .card-title-icon {
+      font-size: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--text-muted); }
+    .info-value { font-weight: 500; text-align: right; max-width: 60%; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .tag.accent {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: rgba(37, 99, 235, 0.3);
+      color: var(--accent-light);
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-label { color: var(--text-muted); }
+    .metric-value { font-weight: 500; }
+    .trend-badge {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .trend-up { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .trend-flat { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .trend-down { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+    .news-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .news-item:last-child { border-bottom: none; }
+    .news-category-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      background: var(--surface2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .news-title-text { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+    .news-impact { font-size: 12px; color: var(--text-muted); }
+
+    .challenge-item {
+      padding: 12px;
+      background: var(--surface2);
+      border-radius: 8px;
+      border-left: 3px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .challenge-item:last-child { margin-bottom: 0; }
+    .challenge-item.urgency-high { border-left-color: var(--danger); }
+    .challenge-item.urgency-mid { border-left-color: var(--warning); }
+    .challenge-item.urgency-low { border-left-color: var(--success); }
+    .challenge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .challenge-name { font-weight: 600; font-size: 13px; }
+    .urgency-label {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .urgency-high { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+    .urgency-mid { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .urgency-low { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .challenge-evidence { font-size: 12px; color: var(--text-muted); }
+
+    .talent-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .talent-card:last-child { margin-bottom: 0; }
+    .talent-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .comp-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .talent-detail {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .talent-detail span { color: var(--text); }
+
+    .rec-box {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, var(--surface2) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .rec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .rec-content { font-size: 13px; }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bullet-list li {
+      font-size: 13px;
+      padding-left: 14px;
+      position: relative;
+      color: var(--text-muted);
+    }
+    .bullet-list li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent-light);
+      font-weight: 700;
+    }
+
+    .analysis-note {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .print-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.2s, color 0.2s;
+      margin-bottom: 20px;
+    }
+    .print-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .error-card {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: none;
+      color: var(--danger);
+    }
+    .error-card.visible { display: block; }
+    .error-title { font-weight: 700; margin-bottom: 6px; }
+    .error-msg { font-size: 13px; opacity: 0.8; }
+
+    @media print {
+      .header, .form-card, .loading-card, .print-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .report-card, .report-header { border-color: #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-logo">
+    <div class="header-logo-icon">🏢</div>
+    クライアント企業分析AI
+  </div>
+  <span class="header-badge">POWERED BY CLAUDE</span>
+</header>
+
+<main class="main">
+  <div class="page-title">
+    <h1>企業ブリーフィングレポート生成</h1>
+    <p>対象企業の財務動向・採用傾向・組織課題を分析し、ヘッドハンター向けの詳細レポートを自動生成します</p>
+  </div>
+
+  <!-- Input Form -->
+  <div class="form-card">
+    <h2>分析対象企業の入力</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="companyName">企業名 <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="companyName" placeholder="例：株式会社トヨタ自動車" />
+      </div>
+      <div class="form-group">
+        <label for="industry">業種</label>
+        <select id="industry">
+          <option value="">選択してください</option>
+          <option>製造業</option>
+          <option>IT・テクノロジー</option>
+          <option>金融・保険</option>
+          <option>不動産・建設</option>
+          <option>商社・流通</option>
+          <option>医療・ヘルスケア</option>
+          <option>コンサルティング</option>
+          <option>広告・メディア</option>
+          <option>小売・消費財</option>
+          <option>エネルギー・インフラ</option>
+          <option>教育</option>
+          <option>物流・運輸</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="additionalInfo">追加情報（任意）</label>
+        <textarea id="additionalInfo" placeholder="例：最近M&Aを実施した、海外展開を強化している、新CEOが就任したなど、知っている情報があれば記入してください"></textarea>
+      </div>
+    </div>
+    <button class="btn-analyze" id="analyzeBtn" onclick="startAnalysis()">
+      🔍 企業分析を開始する
+    </button>
+  </div>
+
+  <!-- Error Card -->
+  <div class="error-card" id="errorCard">
+    <div class="error-title">⚠️ エラーが発生しました</div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-card" id="loadingCard">
+    <div class="loading-header">
+      <div class="spinner"></div>
+      <div>
+        <div class="loading-title">AIが企業を分析中...</div>
+        <div class="loading-status" id="loadingStatus">財務情報・採用動向・組織課題を解析しています</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div class="stream-preview" id="streamPreview">分析データを収集中...</div>
+  </div>
+
+  <!-- Report -->
+  <div class="report-container" id="reportContainer">
+    <button class="print-btn" onclick="window.print()">🖨️ レポートを印刷 / PDF保存</button>
+    <div id="reportContent"></div>
+  </div>
+</main>
+
+<script>
+let streamBuffer = '';
+
+async function startAnalysis() {
+  const companyName = document.getElementById('companyName').value.trim();
+  const industry = document.getElementById('industry').value;
+  const additionalInfo = document.getElementById('additionalInfo').value.trim();
+
+  if (!companyName) {
+    showError('企業名を入力してください');
+    document.getElementById('companyName').focus();
+    return;
+  }
+
+  hideError();
+  showLoading(companyName);
+  streamBuffer = '';
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = '分析中...';
+
+  try {
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ companyName, industry, additionalInfo })
+    });
+
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || 'サーバーエラーが発生しました');
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value, { stream: true });
+      const lines = chunk.split('\n');
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const data = line.slice(6);
+
+        if (data === '[DONE]') {
+          parseAndRender();
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(data);
+          if (parsed.error) throw new Error(parsed.error);
+          if (parsed.text) {
+            streamBuffer += parsed.text;
+            updateStreamPreview(streamBuffer);
+          }
+        } catch (e) {
+          if (e.message !== 'Unexpected end of JSON input') throw e;
+        }
+      }
+    }
+  } catch (err) {
+    hideLoading();
+    showError(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 企業分析を開始する';
+  }
+}
+
+function updateStreamPreview(text) {
+  const preview = document.getElementById('streamPreview');
+  const last = text.slice(-200);
+  preview.textContent = last;
+}
+
+function parseAndRender() {
+  hideLoading();
+
+  let json;
+  try {
+    const cleaned = streamBuffer.trim();
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('JSONが見つかりません');
+    json = JSON.parse(cleaned.slice(start, end + 1));
+  } catch (e) {
+    showError('レポートの解析に失敗しました: ' + e.message);
+    return;
+  }
+
+  renderReport(json);
+}
+
+function renderReport(d) {
+  const container = document.getElementById('reportContainer');
+  const content = document.getElementById('reportContent');
+
+  const confidenceClass = d.confidenceLevel === '高' ? 'confidence-high'
+    : d.confidenceLevel === '中' ? 'confidence-mid' : 'confidence-low';
+
+  const financialTrendClass = d.financials?.trend === '成長' ? 'trend-up'
+    : d.financials?.trend === '縮小' ? 'trend-down' : 'trend-flat';
+
+  const hiringClass = d.hiringTrends?.overallActivity === '高' ? 'trend-up'
+    : d.hiringTrends?.overallActivity === '低' ? 'trend-down' : 'trend-flat';
+
+  content.innerHTML = `
+    <!-- Report Header -->
+    <div class="report-header">
+      <div class="report-company-name">${esc(d.companyName || '—')}</div>
+      <div class="report-meta">
+        <span class="report-meta-item">📅 ${esc(d.reportDate || '—')}</span>
+        <span class="report-meta-item">🏭 ${esc(d.overview?.stockStatus || '—')}</span>
+        <span class="confidence-badge ${confidenceClass}">信頼度: ${esc(d.confidenceLevel || '—')}</span>
+      </div>
+    </div>
+
+    <!-- Overview + Financials -->
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="card-title"><span class="card-title-icon">🏢</span>企業概要</div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${esc(d.overview?.description || '—')}</p>
+        <div class="info-row"><span class="info-label">設立</span><span class="info-value">${esc(d.overview?.founded || '—')}</span></div>
+        <div class="info-row"><span class="info-label">従業員規模</span><span class="info-value">${esc(d.overview?.employees || '—')}</span></div>
+        <div class="info-row"><span class="info-label">本社</span><span class="info-value">${esc(d.overview?.headquarters || '—')}</span></div>
+        <div class="info-row"><span class="info-label">上場区分</span><span class="info-value">${esc(d.overview?.stockStatus || '—')}</span></div>
+        ${d.overview?.businessDomains?.length ? `
+        <div style="margin-top:10px;">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">主要事業</div>
+          <div class="tag-list">${d.overview.businessDomains.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>
+        </div>` : ''}
+      </div>
+
+      <div class="report-card">
+        <div class="card-title"><span class="card-title-icon">📊</span>財務動向</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="trend-badge ${financialTrendClass}">${esc(d.financials?.trend || '—')}</span>
+          <span style="font-size:12px;color:var(--text-muted)">全体トレンド</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${esc(d.financials?.summary || '—')}</p>
+        ${(d.financials?.keyMetrics || []).map(m => `
+          <div class="metric-row">
+            <span class="metric-label">${esc(m.label)}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="metric-value">${esc(m.value)}</span>
+              <span class="trend-badge ${m.trend === '上昇' ? 'trend-up' : m.trend === '下降' ? 'trend-down' : 'trend-flat'}">${esc(m.trend)}</span>
+            </div>
+          </div>`).join('')}
+        ${d.financials?.investmentFocus ? `
+        <div style="margin-top:12px;padding:10px;background:var(--surface2);border-radius:6px;">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">注力投資領域</div>
+          <div style="font-size:13px;">${esc(d.financials.investmentFocus)}</div>
+        </div>` : ''}
+      </div>
+    </div>
+
+    <!-- Recent News -->
+    ${d.recentNews?.length ? `
+    <div class="report-card full" style="margin-bottom:16px;">
+      <div class="card-title"><span class="card-title-icon">📰</span>最近の動向・ニュース</div>
+      ${d.recentNews.map(n => `
+        <div class="news-item">
+          <div class="news-category-badge">${esc(n.category)}</div>
+          <div class="news-title-text">${esc(n.title)}</div>
+          <div class="news-impact">💡 ${esc(n.impact)}</div>
+        </div>`).join('')}
+    </div>` : ''}
+
+    <!-- Hiring Trends -->
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="card-title"><span class="card-title-icon">🎯</span>採用動向</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="trend-badge ${hiringClass}">採用活発度: ${esc(d.hiringTrends?.overallActivity || '—')}</span>
+        </div>
+        <div class="info-row"><span class="info-label">好む経歴</span><span class="info-value">${esc(d.hiringTrends?.preferredBackground || '—')}</span></div>
+        <div class="info-row"><span class="info-label">文化・人物像</span><span class="info-value">${esc(d.hiringTrends?.cultureFit || '—')}</span></div>
+        <div class="info-row"><span class="info-label">採用課題</span><span class="info-value">${esc(d.hiringTrends?.hiringChallenges || '—')}</span></div>
+        ${d.hiringTrends?.targetRoles?.length ? `
+        <div style="margin-top:10px;">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">採用中ポジション</div>
+          <div class="tag-list">${d.hiringTrends.targetRoles.map(r => `<span class="tag accent">${esc(r)}</span>`).join('')}</div>
+        </div>` : ''}
+      </div>
+
+      <!-- Organizational Challenges -->
+      <div class="report-card">
+        <div class="card-title"><span class="card-title-icon">⚡</span>組織課題</div>
+        ${(d.organizationalChallenges || []).map(c => {
+          const urgClass = c.urgency === '高' ? 'urgency-high' : c.urgency === '低' ? 'urgency-low' : 'urgency-mid';
+          return `
+          <div class="challenge-item ${urgClass}">
+            <div class="challenge-header">
+              <span class="challenge-name">${esc(c.challenge)}</span>
+              <span class="urgency-label ${urgClass}">緊急度: ${esc(c.urgency)}</span>
+            </div>
+            <div class="challenge-evidence">${esc(c.evidence)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Required Talent -->
+    <div class="report-card full highlight" style="margin-bottom:16px;">
+      <div class="card-title"><span class="card-title-icon">👤</span>本当に必要としている人材（即戦力ニーズ）</div>
+      ${(d.requiredTalent?.immediateNeeds || []).map(t => `
+        <div class="talent-card">
+          <div class="talent-role">
+            ${esc(t.role)}
+            ${t.estimatedComp ? `<span class="comp-badge">${esc(t.estimatedComp)}</span>` : ''}
+          </div>
+          <div class="talent-detail">📌 必要理由: <span>${esc(t.reason)}</span></div>
+          <div class="talent-detail">🎯 候補者像: <span>${esc(t.profile)}</span></div>
+        </div>`).join('')}
+      ${d.requiredTalent?.futureNeeds?.length ? `
+      <div style="margin-top:14px;">
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">将来的なニーズ（6〜24ヶ月）</div>
+        <ul class="bullet-list">${d.requiredTalent.futureNeeds.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      </div>` : ''}
+      ${d.requiredTalent?.avoidProfiles?.length ? `
+      <div style="margin-top:14px;padding:12px;background:rgba(239,68,68,0.05);border-radius:8px;border:1px solid rgba(239,68,68,0.15);">
+        <div style="font-size:11px;color:var(--danger);margin-bottom:8px;font-weight:700;">⚠️ この企業に合わないタイプ</div>
+        <ul class="bullet-list">${d.requiredTalent.avoidProfiles.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+      </div>` : ''}
+    </div>
+
+    <!-- Headhunter Recommendations -->
+    <div class="report-card full highlight" style="margin-bottom:16px;">
+      <div class="card-title"><span class="card-title-icon">💼</span>ヘッドハンター向けアクションプラン</div>
+      <div class="rec-box">
+        <div class="rec-label">📣 アプローチ角度</div>
+        <div class="rec-content">${esc(d.headhunterRecommendations?.pitchAngle || '—')}</div>
+      </div>
+      <div class="rec-box">
+        <div class="rec-label">💬 候補者へのキーメッセージ</div>
+        <ul class="bullet-list">${(d.headhunterRecommendations?.keyMessages || []).map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+      </div>
+      <div class="report-grid" style="margin-bottom:0;">
+        <div>
+          <div class="rec-label" style="font-size:11px;font-weight:700;color:var(--accent-light);margin-bottom:8px;">🔍 候補者ソース</div>
+          <div class="tag-list">${(d.headhunterRecommendations?.competitorSources || []).map(s => `<span class="tag accent">${esc(s)}</span>`).join('')}</div>
+        </div>
+        <div>
+          <div class="rec-label" style="font-size:11px;font-weight:700;color:var(--warning);margin-bottom:8px;">⏰ タイミング洞察</div>
+          <div style="font-size:13px;">${esc(d.headhunterRecommendations?.timingInsight || '—')}</div>
+        </div>
+      </div>
+      ${d.headhunterRecommendations?.dealRisks?.length ? `
+      <div style="margin-top:14px;padding:12px;background:rgba(245,158,11,0.05);border-radius:8px;border:1px solid rgba(245,158,11,0.2);">
+        <div style="font-size:11px;color:var(--warning);margin-bottom:8px;font-weight:700;">⚠️ 成約リスク</div>
+        <ul class="bullet-list">${d.headhunterRecommendations.dealRisks.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      </div>` : ''}
+    </div>
+
+    <!-- Analysis Note -->
+    <div class="analysis-note">
+      ℹ️ <strong>分析注記：</strong> ${esc(d.analysisNote || '本レポートはAIによる推定分析です。実際の採用・投資判断は必ず公式情報で確認してください。')}
+    </div>
+  `;
+
+  container.classList.add('visible');
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function esc(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showLoading(name) {
+  document.getElementById('loadingCard').classList.add('visible');
+  document.getElementById('reportContainer').classList.remove('visible');
+  const statuses = [
+    `${name} の公開情報を収集中...`,
+    '財務動向を解析中...',
+    '採用傾向を分析中...',
+    '組織課題を推定中...',
+    'ブリーフィングレポートを生成中...'
+  ];
+  let i = 0;
+  window._statusInterval = setInterval(() => {
+    document.getElementById('loadingStatus').textContent = statuses[i % statuses.length];
+    i++;
+  }, 3000);
+}
+
+function hideLoading() {
+  document.getElementById('loadingCard').classList.remove('visible');
+  clearInterval(window._statusInterval);
+}
+
+function showError(msg) {
+  document.getElementById('errorMsg').textContent = msg;
+  document.getElementById('errorCard').classList.add('visible');
+}
+
+function hideError() {
+  document.getElementById('errorCard').classList.remove('visible');
+}
+
+document.getElementById('companyName').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startAnalysis();
+});
+</script>
+</body>
+</html>
