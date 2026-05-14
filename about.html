@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABOUT | B'z Official Website</title>
+  <title>図書館について | 星野図書館</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="logo">B'z</a>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#128218;</span>
+        <span class="logo-text">星野図書館</span>
+      </a>
       <nav class="main-nav">
         <ul>
-          <li><a href="index.html">HOME</a></li>
-          <li><a href="news.html">NEWS</a></li>
-          <li><a href="discography.html">DISCOGRAPHY</a></li>
-          <li><a href="about.html" class="active">ABOUT</a></li>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="books.html">蔵書検索</a></li>
+          <li><a href="events.html">イベント</a></li>
+          <li><a href="about.html" class="active">図書館について</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニュー">
@@ -25,169 +31,281 @@
     </div>
   </header>
 
-  <div class="page-hero">
-    <h1 class="page-hero-title">ABOUT</h1>
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="books.html">蔵書検索</a></li>
+      <li><a href="events.html">イベント</a></li>
+      <li><a href="about.html">図書館について</a></li>
+    </ul>
   </div>
 
-  <main>
-    <!-- Band Profile -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">BAND PROFILE</h2>
-        <div class="about-profile">
-          <div class="about-logo-block">
-            <div class="about-logo">B'z</div>
-            <p class="about-debut">Since 1988</p>
-          </div>
-          <div class="about-text">
-            <p>B'zは稲葉浩志（Vo.）と松本孝弘（Gt.）による日本の2人組ロックユニット。1988年9月21日、シングル「だからその手を離して」でデビュー。</p>
-            <p>デビュー以来、シングル・アルバムともにオリコンチャート1位を獲得し続け、CDの総売上枚数は1億枚を超える。日本のアーティストとして唯一、ハリウッドの「ロックウォーク」に殿堂入りを果たしている。</p>
-            <p>圧倒的なライブパフォーマンスと楽曲の完成度で38年以上にわたり日本のロックシーンの頂点に君臨し続けている。</p>
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container">
+      <h1 class="page-title">図書館について</h1>
+      <p class="page-subtitle">星野図書館の施設・サービスのご案内</p>
+    </div>
+  </div>
+
+  <!-- Philosophy -->
+  <section class="section">
+    <div class="container">
+      <div class="philosophy-block">
+        <h2 class="section-title">私たちのビジョン</h2>
+        <p class="philosophy-text">
+          星野図書館は1956年に開館し、以来70年にわたり地域の皆様の知的活動を支えてきました。<br>
+          「本は、人と人をつなぐ橋である」という理念のもと、本を通じた出会いや発見の場を提供し続けています。<br>
+          子どもから高齢者まで、すべての市民が気軽に立ち寄れる「まちの知の拠点」を目指しています。
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">1956</span>
+          <span class="stat-label">開館年</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15万</span>
+          <span class="stat-label">蔵書数</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">280</span>
+          <span class="stat-label">雑誌・新聞誌</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">年4万</span>
+          <span class="stat-label">来館者数</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Access -->
+  <section class="section alt-section">
+    <div class="container">
+      <h2 class="section-title">開館時間・アクセス</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>&#128336; 開館時間</h3>
+          <table class="hours-table">
+            <tr>
+              <th>火曜日〜金曜日</th>
+              <td>9:00 〜 20:00</td>
+            </tr>
+            <tr>
+              <th>土曜日・日曜日・祝日</th>
+              <td>9:00 〜 17:00</td>
+            </tr>
+            <tr class="closed-row">
+              <th>月曜日</th>
+              <td>休館日</td>
+            </tr>
+            <tr class="closed-row">
+              <th>年末年始</th>
+              <td>12/28〜1/4 休館</td>
+            </tr>
+            <tr class="closed-row">
+              <th>特別整理期間</th>
+              <td>年2回（別途お知らせ）</td>
+            </tr>
+          </table>
+        </div>
+        <div class="about-card">
+          <h3>&#128205; アクセス</h3>
+          <p><strong>住所</strong><br>〒123-4567 星野市中央町1-2-3<br>星野文化センター2F</p>
+          <p><strong>電話</strong><br>012-345-6789</p>
+          <p><strong>FAX</strong><br>012-345-6780</p>
+          <p><strong>交通</strong><br>星野駅北口より徒歩5分<br>市バス「文化センター前」下車すぐ</p>
+          <p><strong>駐車場</strong><br>文化センター駐車場をご利用ください（2時間無料）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Card -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">図書カードの作り方</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>対象の確認</h3>
+          <p>星野市内に在住・在勤・在学の方はどなたでも無料でお作りいただけます。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>本人確認書類の用意</h3>
+          <p>住所・氏名が確認できるもの（運転免許証、健康保険証、学生証など）をお持ちください。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>カウンターで申請</h3>
+          <p>1階カウンターにお越しください。その場でカードを発行いたします（5分程度）。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>すぐに利用開始</h3>
+          <p>当日から本の貸出・予約・リクエストなど、すべてのサービスをご利用いただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section alt-section">
+    <div class="container">
+      <h2 class="section-title">サービス一覧</h2>
+      <div class="services-grid">
+        <div class="service-item">
+          <span class="service-icon">&#128218;</span>
+          <h3>資料の貸出</h3>
+          <p>図書・雑誌・DVD・CDなど、一人10点まで2週間貸出できます。1回延長可能。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128222;</span>
+          <h3>予約サービス</h3>
+          <p>貸出中の資料はカウンターまたは電話で予約できます。準備ができ次第ご連絡します。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128269;</span>
+          <h3>複写サービス</h3>
+          <p>著作権の範囲内で資料のコピーができます。1枚10円（A4・白黒）。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128187;</span>
+          <h3>インターネット端末</h3>
+          <p>館内に無料インターネット端末を4台設置しています（1回60分まで）。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128149;</span>
+          <h3>読書相談</h3>
+          <p>「こんな本が読みたい」というご要望にお応えします。カウンターへお気軽にどうぞ。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128744;</span>
+          <h3>宅配貸出</h3>
+          <p>身体の不自由な方・高齢の方向けに、ご自宅まで図書をお届けするサービスです。要申請。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#128241;</span>
+          <h3>電子図書館</h3>
+          <p>スマートフォン・タブレットで電子書籍を借りられます。24時間いつでもご利用可能。</p>
+        </div>
+        <div class="service-item">
+          <span class="service-icon">&#127981;</span>
+          <h3>郷土資料室</h3>
+          <p>星野市に関する郷土資料・地域の歴史資料を収集・保存・提供しています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floor Map -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">館内案内</h2>
+      <div class="floor-grid">
+        <div class="floor-card">
+          <div class="floor-label">1F</div>
+          <ul class="floor-list">
+            <li>&#9656; 一般図書コーナー（文学・社会・歴史）</li>
+            <li>&#9656; 児童室（絵本・児童書・YA）</li>
+            <li>&#9656; 雑誌・新聞コーナー</li>
+            <li>&#9656; 郷土資料コーナー</li>
+            <li>&#9656; 貸出・返却カウンター</li>
+            <li>&#9656; 展示コーナー</li>
+          </ul>
+        </div>
+        <div class="floor-card">
+          <div class="floor-label">2F</div>
+          <ul class="floor-list">
+            <li>&#9656; 参考図書コーナー（辞書・百科事典・年鑑）</li>
+            <li>&#9656; 科学・技術・医学コーナー</li>
+            <li>&#9656; AV資料コーナー（DVD・CD）</li>
+            <li>&#9656; インターネット端末コーナー</li>
+            <li>&#9656; 閲覧室（60席）</li>
+            <li>&#9656; 会議室・創作室</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Timeline -->
+  <section class="section alt-section">
+    <div class="container">
+      <h2 class="section-title">星野図書館の歩み</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1956</div>
+          <div class="timeline-content">
+            <h3>開館</h3>
+            <p>星野市立図書館として開館。蔵書数5,000冊でスタート。</p>
           </div>
         </div>
-
-        <div class="stats-grid">
-          <div class="stat-item">
-            <span class="stat-number">1988</span>
-            <span class="stat-label">デビュー年</span>
+        <div class="timeline-item">
+          <div class="timeline-year">1975</div>
+          <div class="timeline-content">
+            <h3>移転・拡張</h3>
+            <p>文化センター建設にともない現在地へ移転。蔵書数3万冊に拡大。</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-number">57</span>
-            <span class="stat-label">シングル枚数</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1994</div>
+          <div class="timeline-content">
+            <h3>コンピュータ導入</h3>
+            <p>図書管理システムを導入。蔵書検索端末を設置。</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-number">22</span>
-            <span class="stat-label">オリジナルアルバム</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2005</div>
+          <div class="timeline-content">
+            <h3>リニューアル</h3>
+            <p>大規模改修工事が完了。児童室を独立エリアとして整備。</p>
           </div>
-          <div class="stat-item">
-            <span class="stat-number">1億+</span>
-            <span class="stat-label">総売上枚数</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2015</div>
+          <div class="timeline-content">
+            <h3>電子図書館サービス開始</h3>
+            <p>電子書籍サービスを開始。スマートフォンからの利用が可能に。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-content">
+            <h3>開館70周年</h3>
+            <p>開館70周年を迎え、記念展示・イベントを多数開催予定。</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Members -->
-    <section class="section members-detail-section">
-      <div class="container">
-        <h2 class="section-title">MEMBERS</h2>
-
-        <div class="member-detail-card">
-          <div class="member-detail-avatar">
-            <span>稲</span>
-          </div>
-          <div class="member-detail-info">
-            <h2>稲葉 浩志</h2>
-            <p class="member-detail-role">Vocal / Lyrics</p>
-            <dl class="member-detail-dl">
-              <dt>生年月日</dt>
-              <dd>1964年9月23日</dd>
-              <dt>出身地</dt>
-              <dd>岡山県津山市</dd>
-              <dt>担当</dt>
-              <dd>ボーカル、作詞、一部作曲</dd>
-            </dl>
-            <p class="member-detail-bio">岡山大学工学部卒業後、GIGS（ギグス）のボーカルとして活動。1988年、松本孝弘とB'zを結成。ダイナミックかつ繊細な歌声と、力強いライブパフォーマンスで熱狂的なファンを持つ。ソロアーティストとしても精力的に活動中。</p>
-          </div>
-        </div>
-
-        <div class="member-detail-card">
-          <div class="member-detail-avatar">
-            <span>松</span>
-          </div>
-          <div class="member-detail-info">
-            <h2>松本 孝弘</h2>
-            <p class="member-detail-role">Guitar / Music</p>
-            <dl class="member-detail-dl">
-              <dt>生年月日</dt>
-              <dd>1961年3月27日</dd>
-              <dt>出身地</dt>
-              <dd>大阪府豊中市</dd>
-              <dt>担当</dt>
-              <dd>ギター、作曲、アレンジ</dd>
-            </dl>
-            <p class="member-detail-bio">複数のバンドでセッションギタリストとして活動後、1988年に稲葉浩志とB'zを結成。独自のギタートーンとメロディアスなフレーズで知られる。ソロアーティストとして国際的にも高い評価を受けており、2009年にはロックの殿堂「ハリウッド・ロックウォーク」に日本人として初めて殿堂入りを果たした。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- History Timeline -->
-    <section class="section">
-      <div class="container">
-        <h2 class="section-title">HISTORY</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-year">1988</div>
-            <div class="timeline-content">
-              <h3>デビュー</h3>
-              <p>9月21日、シングル「だからその手を離して」でデビュー。同年、1stアルバム「B'z」をリリース。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1991</div>
-            <div class="timeline-content">
-              <h3>ブレイク</h3>
-              <p>「太陽のKomachi Angel」がオリコン初登場1位を獲得。アルバム「IN THE LIFE」も大ヒット。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1994</div>
-            <div class="timeline-content">
-              <h3>絶頂期</h3>
-              <p>「Don't Leave Me」「ALONE」など連続ミリオンヒット。初のドームツアーを開催。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">1998</div>
-            <div class="timeline-content">
-              <h3>10周年</h3>
-              <p>デビュー10周年を迎え、「ベストアルバム」がトリプルミリオン達成。国内最大級の野外ライブを開催。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2001</div>
-            <div class="timeline-content">
-              <h3>ultra soul</h3>
-              <p>「ultra soul」が大ヒット。スポーツイベントの定番曲となり、国民的アンセムとなる。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2009</div>
-            <div class="timeline-content">
-              <h3>ロックウォーク殿堂入り</h3>
-              <p>松本孝弘がハリウッドのロックウォークに日本人ギタリストとして初の殿堂入り。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2019</div>
-            <div class="timeline-content">
-              <h3>デビュー31周年</h3>
-              <p>21stアルバム「NEW LOVE」をリリース。サブスクリプションサービスへの楽曲解禁も実施。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-year">2026</div>
-            <div class="timeline-content">
-              <h3>デビュー38周年</h3>
-              <p>全国ドームツアー「ULTRA PLEASURE」開催予定。新シングル「BURNING」リリース決定。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-logo">B'z</div>
-      <nav class="footer-nav">
-        <a href="index.html">HOME</a>
-        <a href="news.html">NEWS</a>
-        <a href="discography.html">DISCOGRAPHY</a>
-        <a href="about.html">ABOUT</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 B'z Inc. All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">&#128218; 星野図書館</div>
+          <p>知識と出会いの場所として、地域の皆様に親しまれる図書館を目指しています。</p>
+        </div>
+        <div class="footer-links">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="books.html">蔵書検索</a></li>
+            <li><a href="events.html">イベント</a></li>
+            <li><a href="about.html">図書館について</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>アクセス</h4>
+          <p>〒123-4567<br>星野市中央町1-2-3<br>星野文化センター2F</p>
+          <p>TEL: 012-345-6789<br>FAX: 012-345-6780</p>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 星野図書館 All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
     </div>
   </footer>
 

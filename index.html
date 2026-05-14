@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B'z Official Website</title>
+  <title>星野図書館 | Hoshino Public Library</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- Navigation -->
+
+  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="logo">B'z</a>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">&#128218;</span>
+        <span class="logo-text">星野図書館</span>
+      </a>
       <nav class="main-nav">
         <ul>
-          <li><a href="index.html" class="active">HOME</a></li>
-          <li><a href="news.html">NEWS</a></li>
-          <li><a href="discography.html">DISCOGRAPHY</a></li>
-          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="index.html" class="active">ホーム</a></li>
+          <li><a href="books.html">蔵書検索</a></li>
+          <li><a href="events.html">イベント</a></li>
+          <li><a href="about.html">図書館について</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニュー">
@@ -28,189 +32,267 @@
     </div>
   </header>
 
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="books.html">蔵書検索</a></li>
+      <li><a href="events.html">イベント</a></li>
+      <li><a href="about.html">図書館について</a></li>
+    </ul>
+  </div>
+
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-overlay"></div>
+    <div class="hero-bg"></div>
     <div class="hero-content">
-      <p class="hero-sub">JAPAN'S BIGGEST ROCK DUO</p>
-      <h1 class="hero-title">B'z</h1>
-      <p class="hero-desc">稲葉浩志 &amp; 松本孝弘</p>
+      <p class="hero-sub">知識と出会いの場所</p>
+      <h1 class="hero-title">星野図書館</h1>
+      <p class="hero-desc">Hoshino Public Library</p>
+      <p class="hero-tagline">本は、あなたを別の世界へ連れて行く。<br>さあ、扉を開けましょう。</p>
       <div class="hero-buttons">
-        <a href="discography.html" class="btn btn-primary">DISCOGRAPHY</a>
-        <a href="news.html" class="btn btn-outline">LATEST NEWS</a>
+        <a href="books.html" class="btn btn-primary">蔵書を検索する</a>
+        <a href="events.html" class="btn btn-outline">イベント情報</a>
       </div>
     </div>
-    <div class="scroll-indicator">
+    <div class="hero-scroll">
       <span>SCROLL</span>
       <div class="scroll-line"></div>
     </div>
   </section>
 
-  <!-- Latest News -->
-  <section class="section news-section">
+  <!-- Search Bar -->
+  <section class="search-section">
     <div class="container">
-      <h2 class="section-title">LATEST NEWS</h2>
-      <div class="news-list">
-        <article class="news-item">
-          <time class="news-date">2026.05.01</time>
-          <span class="news-category">LIVE</span>
-          <a href="news.html" class="news-title">B'z LIVE-GYM 2026 -ULTRA PLEASURE- 全国ツアー開催決定！</a>
-        </article>
-        <article class="news-item">
-          <time class="news-date">2026.04.15</time>
-          <span class="news-category">RELEASE</span>
-          <a href="news.html" class="news-title">ニューシングル「BURNING」リリース決定！ 2026年6月発売予定</a>
-        </article>
-        <article class="news-item">
-          <time class="news-date">2026.03.28</time>
-          <span class="news-category">INFO</span>
-          <a href="news.html" class="news-title">B'z デビュー38周年記念 スペシャルコンテンツ公開</a>
-        </article>
-        <article class="news-item">
-          <time class="news-date">2026.02.10</time>
-          <span class="news-category">MEDIA</span>
-          <a href="news.html" class="news-title">NHK特番「B'z The Story」放送決定</a>
-        </article>
-      </div>
-      <a href="news.html" class="btn btn-outline btn-more">VIEW ALL NEWS</a>
-    </div>
-  </section>
-
-  <!-- Featured Albums -->
-  <section class="section albums-section">
-    <div class="container">
-      <h2 class="section-title">FEATURED ALBUMS</h2>
-      <div class="albums-grid">
-        <div class="album-card">
-          <div class="album-cover" style="background-color:#1a1a2e;">
-            <span class="album-cover-text">ULTRA<br>PLEASURE</span>
-          </div>
-          <div class="album-info">
-            <h3>B'z The Best "ULTRA Pleasure"</h3>
-            <p>2008年リリース | ベストアルバム</p>
-          </div>
+      <div class="search-box">
+        <h2 class="search-label">蔵書を検索する</h2>
+        <div class="search-form">
+          <input type="text" placeholder="タイトル・著者名・キーワードで検索..." class="search-input" />
+          <button class="search-btn">検索</button>
         </div>
-        <div class="album-card">
-          <div class="album-cover" style="background-color:#16213e;">
-            <span class="album-cover-text">IN THE<br>LIFE</span>
-          </div>
-          <div class="album-info">
-            <h3>IN THE LIFE</h3>
-            <p>1991年リリース | 5thアルバム</p>
-          </div>
-        </div>
-        <div class="album-card">
-          <div class="album-cover" style="background-color:#0f3460;">
-            <span class="album-cover-text">SURVIVE</span>
-          </div>
-          <div class="album-info">
-            <h3>SURVIVE</h3>
-            <p>1997年リリース | 8thアルバム</p>
-          </div>
-        </div>
-        <div class="album-card">
-          <div class="album-cover" style="background-color:#533483;">
-            <span class="album-cover-text">NEW<br>LOVE</span>
-          </div>
-          <div class="album-info">
-            <h3>NEW LOVE</h3>
-            <p>2019年リリース | 21stアルバム</p>
-          </div>
-        </div>
-      </div>
-      <a href="discography.html" class="btn btn-outline btn-more">VIEW ALL</a>
-    </div>
-  </section>
-
-  <!-- Members Section -->
-  <section class="section members-section">
-    <div class="container">
-      <h2 class="section-title">MEMBERS</h2>
-      <div class="members-grid">
-        <div class="member-card">
-          <div class="member-avatar">
-            <span class="member-initial">稲</span>
-          </div>
-          <h3 class="member-name">稲葉浩志</h3>
-          <p class="member-role">Vocal / Lyrics</p>
-          <p class="member-bio">1964年9月23日生まれ、岡山県出身。圧倒的な声量と表現力で知られる日本を代表するロックボーカリスト。</p>
-        </div>
-        <div class="member-card">
-          <div class="member-avatar">
-            <span class="member-initial">松</span>
-          </div>
-          <h3 class="member-name">松本孝弘</h3>
-          <p class="member-role">Guitar / Music</p>
-          <p class="member-bio">1961年3月27日生まれ、大阪府出身。独自のギタースタイルで日本のロックシーンをリード。ソロアーティストとしても活躍。</p>
+        <div class="search-tags">
+          <span class="tag-label">人気のキーワード：</span>
+          <a href="books.html" class="tag">小説</a>
+          <a href="books.html" class="tag">歴史</a>
+          <a href="books.html" class="tag">科学</a>
+          <a href="books.html" class="tag">絵本</a>
+          <a href="books.html" class="tag">料理</a>
+          <a href="books.html" class="tag">旅行</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tour Section -->
-  <section class="section tour-section">
+  <!-- New Arrivals -->
+  <section class="section">
     <div class="container">
-      <h2 class="section-title">UPCOMING LIVE</h2>
-      <div class="tour-list">
-        <div class="tour-item">
-          <div class="tour-date">
-            <span class="tour-month">JUN</span>
-            <span class="tour-day">14</span>
+      <div class="section-header">
+        <h2 class="section-title">新着図書</h2>
+        <a href="books.html" class="section-link">すべて見る →</a>
+      </div>
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="book-cover" style="background: linear-gradient(135deg, #2d6a4f, #40916c);">
+            <span class="book-cover-text">深海の<br>記憶</span>
           </div>
-          <div class="tour-info">
-            <h3>B'z LIVE-GYM 2026 -ULTRA PLEASURE-</h3>
-            <p>札幌ドーム / 北海道</p>
+          <div class="book-info">
+            <span class="book-category">小説</span>
+            <h3 class="book-title">深海の記憶</h3>
+            <p class="book-author">著：川上みどり</p>
+            <p class="book-date">2026年4月入荷</p>
           </div>
-          <a href="#" class="btn btn-sm btn-primary">チケット</a>
         </div>
-        <div class="tour-item">
-          <div class="tour-date">
-            <span class="tour-month">JUL</span>
-            <span class="tour-day">05</span>
+        <div class="book-card">
+          <div class="book-cover" style="background: linear-gradient(135deg, #7b2d8b, #a855f7);">
+            <span class="book-cover-text">宇宙の<br>はじまり</span>
           </div>
-          <div class="tour-info">
-            <h3>B'z LIVE-GYM 2026 -ULTRA PLEASURE-</h3>
-            <p>東京ドーム / 東京都</p>
+          <div class="book-info">
+            <span class="book-category">科学</span>
+            <h3 class="book-title">宇宙のはじまり</h3>
+            <p class="book-author">著：田中宇宙</p>
+            <p class="book-date">2026年4月入荷</p>
           </div>
-          <a href="#" class="btn btn-sm btn-primary">チケット</a>
         </div>
-        <div class="tour-item">
-          <div class="tour-date">
-            <span class="tour-month">JUL</span>
-            <span class="tour-day">19</span>
+        <div class="book-card">
+          <div class="book-cover" style="background: linear-gradient(135deg, #b5451b, #e07b39);">
+            <span class="book-cover-text">江戸の<br>台所</span>
           </div>
-          <div class="tour-info">
-            <h3>B'z LIVE-GYM 2026 -ULTRA PLEASURE-</h3>
-            <p>京セラドーム大阪 / 大阪府</p>
+          <div class="book-info">
+            <span class="book-category">歴史・料理</span>
+            <h3 class="book-title">江戸の台所</h3>
+            <p class="book-author">著：松本時代</p>
+            <p class="book-date">2026年3月入荷</p>
           </div>
-          <a href="#" class="btn btn-sm btn-primary">チケット</a>
         </div>
-        <div class="tour-item">
-          <div class="tour-date">
-            <span class="tour-month">AUG</span>
-            <span class="tour-day">09</span>
+        <div class="book-card">
+          <div class="book-cover" style="background: linear-gradient(135deg, #1a4a6b, #2980b9);">
+            <span class="book-cover-text">星に<br>なった犬</span>
           </div>
-          <div class="tour-info">
-            <h3>B'z LIVE-GYM 2026 -ULTRA PLEASURE-</h3>
-            <p>福岡PayPayドーム / 福岡県</p>
+          <div class="book-info">
+            <span class="book-category">児童書</span>
+            <h3 class="book-title">星になった犬</h3>
+            <p class="book-author">著：小林はな</p>
+            <p class="book-date">2026年3月入荷</p>
           </div>
-          <a href="#" class="btn btn-sm btn-primary">チケット</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Info Cards -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">&#128336;</div>
+          <h3>開館時間</h3>
+          <ul class="info-list">
+            <li><span>火〜金</span><strong>9:00 〜 20:00</strong></li>
+            <li><span>土・日・祝</span><strong>9:00 〜 17:00</strong></li>
+            <li class="closed"><span>月曜日</span><strong>休館日</strong></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">&#128218;</div>
+          <h3>貸出について</h3>
+          <ul class="info-list">
+            <li><span>貸出冊数</span><strong>一人10冊まで</strong></li>
+            <li><span>貸出期間</span><strong>2週間</strong></li>
+            <li><span>延長</span><strong>1回のみ可能</strong></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">&#128274;</div>
+          <h3>図書カード</h3>
+          <p class="info-text">市内在住・在勤・在学の方はどなたでも無料で図書カードを作れます。お気軽にカウンターへお越しください。</p>
+          <a href="about.html" class="btn btn-sm btn-outline">詳しくはこちら</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section events-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">おすすめイベント</h2>
+        <a href="events.html" class="section-link">すべて見る →</a>
+      </div>
+      <div class="events-list">
+        <article class="event-item">
+          <div class="event-date-block">
+            <span class="event-month">5月</span>
+            <span class="event-day">24</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <span class="event-tag">読み聞かせ</span>
+            <h3 class="event-title">おはなし会「絵本の森へ」</h3>
+            <p class="event-detail">毎月第4土曜日開催。3歳〜6歳のお子様向け。児童室にて 10:30〜11:30</p>
+          </div>
+          <a href="events.html" class="btn btn-sm btn-primary">詳細</a>
+        </article>
+        <article class="event-item">
+          <div class="event-date-block">
+            <span class="event-month">6月</span>
+            <span class="event-day">7</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <span class="event-tag">講演会</span>
+            <h3 class="event-title">作家トークイベント「本と旅と言葉」</h3>
+            <p class="event-detail">旅行作家・山田ゆきさんによる講演。2階会議室にて 14:00〜16:00（要予約）</p>
+          </div>
+          <a href="events.html" class="btn btn-sm btn-primary">詳細</a>
+        </article>
+        <article class="event-item">
+          <div class="event-date-block">
+            <span class="event-month">6月</span>
+            <span class="event-day">15</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <span class="event-tag">ワークショップ</span>
+            <h3 class="event-title">手製本ワークショップ 〜自分だけのノートを作ろう〜</h3>
+            <p class="event-detail">参加費 500円（材料費込み）。2階創作室にて 13:00〜15:00（定員10名・要予約）</p>
+          </div>
+          <a href="events.html" class="btn btn-sm btn-primary">詳細</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended -->
+  <section class="section recommend-section">
+    <div class="container">
+      <h2 class="section-title">司書のおすすめ</h2>
+      <div class="recommend-card">
+        <div class="recommend-book-cover" style="background: linear-gradient(135deg, #3d405b, #5c6bc0);">
+          <span class="book-cover-text">夜明けの<br>図書室</span>
+        </div>
+        <div class="recommend-text">
+          <span class="recommend-label">今月の一冊</span>
+          <h3>夜明けの図書室</h3>
+          <p class="recommend-author">著：佐々木あおい</p>
+          <p class="recommend-comment">「図書館で働く主人公が、一冊の古い本をきっかけに不思議な冒険に巻き込まれる物語。読むほどに本が好きになる、温かくてちょっぴり切ない一冊です。ぜひ手に取ってみてください。」</p>
+          <p class="recommend-staff">— 司書 : 星野 恵子</p>
+          <a href="books.html" class="btn btn-primary">貸出状況を確認</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice -->
+  <section class="notice-section">
+    <div class="container">
+      <h2 class="section-title">お知らせ</h2>
+      <ul class="notice-list">
+        <li class="notice-item">
+          <time>2026.05.10</time>
+          <span class="notice-badge">重要</span>
+          <a href="#">6月の特別整理期間（6/1〜6/3）は休館します</a>
+        </li>
+        <li class="notice-item">
+          <time>2026.05.01</time>
+          <span class="notice-badge notice-new">新着</span>
+          <a href="#">2026年度の読書感想文コンクール課題図書が入荷しました</a>
+        </li>
+        <li class="notice-item">
+          <time>2026.04.20</time>
+          <a href="#">郷土資料コーナーをリニューアルしました</a>
+        </li>
+        <li class="notice-item">
+          <time>2026.04.05</time>
+          <a href="#">電子図書館サービスの利用開始について</a>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-logo">B'z</div>
-      <nav class="footer-nav">
-        <a href="index.html">HOME</a>
-        <a href="news.html">NEWS</a>
-        <a href="discography.html">DISCOGRAPHY</a>
-        <a href="about.html">ABOUT</a>
-      </nav>
-      <p class="footer-copy">&copy; 2026 B'z Inc. All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo">&#128218; 星野図書館</div>
+          <p>知識と出会いの場所として、地域の皆様に親しまれる図書館を目指しています。</p>
+        </div>
+        <div class="footer-links">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="books.html">蔵書検索</a></li>
+            <li><a href="events.html">イベント</a></li>
+            <li><a href="about.html">図書館について</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>アクセス</h4>
+          <p>〒123-4567<br>星野市中央町1-2-3<br>星野文化センター2F</p>
+          <p>TEL: 012-345-6789<br>FAX: 012-345-6780</p>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 星野図書館 All Rights Reserved. ※このサイトは練習用の架空のウェブサイトです。</p>
     </div>
   </footer>
 
