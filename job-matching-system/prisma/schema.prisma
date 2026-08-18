@@ -1,0 +1,89 @@
+// 求人管理・求職者マッチングシステム データモデル
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// 求人
+model Job {
+  id             String   @id @default(cuid())
+  title          String // 求人タイトル（例: バックエンドエンジニア）
+  companyName    String // 企業名
+  employmentType String // 雇用形態（正社員/契約社員/業務委託 等）
+  location       String // 勤務地
+  salaryMin      Int? // 想定年収 下限（万円）
+  salaryMax      Int? // 想定年収 上限（万円）
+  description    String // 業務内容
+  requirements   String // 必須要件
+  preferredSkills String? // 歓迎要件
+  status         String   @default("open") // open / paused / closed
+  keywords       String   @default("[]") // 抽出キーワード（JSON配列文字列）
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  attachments Attachment[]
+  matches     Match[]
+}
+
+// 求職者
+model Candidate {
+  id                 String   @id @default(cuid())
+  name               String
+  email              String?
+  phone              String?
+  currentCompany     String? // 現職
+  desiredPosition    String? // 希望職種
+  desiredEmploymentType String? // 希望雇用形態
+  desiredLocation    String? // 希望勤務地
+  desiredSalaryMin   Int? // 希望年収 下限（万円）
+  desiredSalaryMax   Int? // 希望年収 上限（万円）
+  yearsOfExperience  Int? // 経験年数
+  summary            String? // 自己PR・備考
+  keywords           String   @default("[]") // 抽出キーワード（JSON配列文字列）
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  attachments Attachment[]
+  matches     Match[]
+}
+
+// 添付ファイル（求人票 / 履歴書 / 職務経歴書）
+model Attachment {
+  id            String   @id @default(cuid())
+  kind          String // JOB_LISTING / RESUME / WORK_HISTORY
+  fileName      String // 元のファイル名
+  storedName    String // 保存時のファイル名（uploads/配下）
+  mimeType      String
+  fileSize      Int
+  extractedText String? // 解析済みテキスト
+  createdAt     DateTime @default(now())
+
+  jobId String?
+  job   Job?   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  candidateId String?
+  candidate   Candidate? @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+// マッチング結果（求人×求職者）
+model Match {
+  id              String   @id @default(cuid())
+  jobId           String
+  job             Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  candidateId     String
+  candidate       Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  score           Float // 0-100
+  matchedKeywords String   @default("[]") // JSON配列文字列
+  breakdown       String   @default("{}") // スコア内訳（JSON文字列）
+  status          String   @default("new") // new / contacted / proposed / interviewing / offered / rejected
+  note            String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([jobId, candidateId])
+}
